@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>走位很呆的作品集</title>
+    <title>走位很呆的作品全集</title>
     <style>
         :root {
             --bg-color: #f5f7fa;
@@ -11,7 +11,7 @@
             --text-main: #2c3e50;
             --text-sub: #7f8c8d;
             --accent-color: #3498db;
-            --jump-color: #e67e22; /* 跳转按钮使用橙色区分 */
+            --jump-color: #e67e22;
             --btn-shadow: rgba(0, 0, 0, 0.05);
         }
 
@@ -60,13 +60,22 @@
         .card-desc { font-size: 13px; color: var(--text-sub); line-height: 1.4; margin-bottom: 12px; }
         .tech-note { color: #e74c3c; font-size: 11px; margin-bottom: 8px; font-weight: bold; }
 
-        .img-scroll {
-            display: flex; gap: 8px; overflow-x: auto;
-            margin-bottom: 12px; padding-bottom: 4px;
-            scrollbar-width: none;
+        /* 图片框：确保只显示一张图 */
+        .preview-container {
+            width: 100%;
+            height: 160px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #eee;
         }
-        .img-scroll::-webkit-scrollbar { display: none; }
-        .img-scroll img { width: 140px; height: 90px; border-radius: 10px; object-fit: cover; background: #eee; }
+
+        .preview-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
         .view-btn {
             width: 100%; padding: 14px; background: var(--accent-color);
@@ -76,7 +85,6 @@
 
         .jump-btn { background: var(--jump-color); }
 
-        /* 预览窗口保持不变 */
         #web-viewer {
             position: fixed; inset: 0; background: var(--bg-color);
             z-index: 9999; display: none; flex-direction: column;
@@ -112,16 +120,17 @@
     </div>
 
     <script>
+        // 这里的 title 必须和图片的小写文件名严格对应
         const projects = [
-            { id: "Xmap2", title: "Xmap🗺️", desc: "基础版地图系统，效果中规中矩。", url: "https://cnyszb.github.io/Xmap/Xmap2.html", type: "embed" },
-            { id: "Xmap", title: "Xmap2🗺️", desc: "进阶版本，拥有村庄系统，但因性能优化仅适用于小范围地图。", url: "https://cnyszb.github.io/Xmap/Xmap.html", type: "embed" },
-            { id: "Xmap3", title: "Xmap3🗺️", desc: "无村庄系统版本，负载更轻，可用于展示中等规模的地形。", url: "https://cnyszb.github.io/Xmap/Xmap3.html", type: "embed" },
-            { id: "Xmap4", title: "Xmap4🗺️", desc: "专为自定义创作设计，可配合绘画软件导入并绘制专属国家边界。", url: "https://cnyszb.github.io/Xmap/Xmap4.html", type: "embed" },
-            { id: "earth", title: "earth🌏", desc: "地球多时区动态模型，实时模拟全球光影分布。", url: "https://cnyszb.github.io/earth/%E5%9C%B0%E7%90%83%E5%A4%9A%E6%97%B6%E5%8C%BA%E6%A8%A1%E5%9E%8B.html", type: "embed" },
-            { id: "map", title: "map🛰️", desc: "卫星地图入口。版本较旧，建议优先使用APP版。", url: "https://cnyszb.github.io/map/Map.html", type: "embed" },
-            { id: "Solarcny", title: "Solarcny☀️", desc: "太阳系运行模型，提供基础科普介绍与行星轨道展示。", url: "https://cnyszb.github.io/Solarcny/", type: "jump", note: "⚠️ 因技术兼容性原因，此作品需跳转访问以获得完整交互体验。" },
-            { id: "Stmap", title: "Stmap🗺️", desc: "星球生成系统，为3D建模与世界观设定（OC）提供视觉参考。", url: "https://cnyszb.github.io/Stmap/114.html", type: "embed" },
-            { id: "AppZone", title: "APP专区📱", desc: "提供各类由AI辅助自制的实用工具软件下载通道。", url: "https://www.123912.com/s/0UFCTd-6DSGd", type: "jump" }
+            { title: "Xmap", desc: "基础版地图系统，效果中规中矩。", url: "https://cnyszb.github.io/Xmap/Xmap2.html", type: "embed" },
+            { title: "Xmap2", desc: "进阶版本，拥有村庄系统。", url: "https://cnyszb.github.io/Xmap/Xmap.html", type: "embed" },
+            { title: "Xmap3", desc: "无村庄系统版本，负载更轻。", url: "https://cnyszb.github.io/Xmap/Xmap3.html", type: "embed" },
+            { title: "Xmap4", desc: "专为自定义创作设计。", url: "https://cnyszb.github.io/Xmap/Xmap4.html", type: "embed" },
+            { title: "earth", desc: "地球多时区动态模型。", url: "https://cnyszb.github.io/earth/%E5%9C%B0%E7%90%83%E5%A4%9A%E6%97%B6%E5%8C%BA%E6%A8%A1%E5%9E%8B.html", type: "embed" },
+            { title: "map", desc: "卫星地图入口。版本较旧。", url: "https://cnyszb.github.io/map/Map.html", type: "embed" },
+            { title: "Solarcny", desc: "太阳系运行模型。", url: "https://cnyszb.github.io/Solarcny/", type: "jump", note: "⚠️ 此网页因技术原因建议跳转访问以获得完整体验。" },
+            { title: "Stmap", desc: "星球生成系统。", url: "https://cnyszb.github.io/Stmap/114.html", type: "embed" },
+            { title: "AppZone", desc: "实用工具软件下载通道。", url: "https://www.123912.com/s/0UFCTd-6DSGd", type: "jump", note: "⚠️ 此网页建议点击按钮直接跳转。" }
         ];
 
         const listEl = document.getElementById('projectList');
@@ -130,20 +139,20 @@
             const card = document.createElement('div');
             card.className = 'card';
             
-            // 如果是跳转类型，添加提醒文字
             const noteHtml = p.note ? `<div class="tech-note">${p.note}</div>` : '';
             const btnClass = p.type === 'jump' ? 'view-btn jump-btn' : 'view-btn';
             const btnText = p.type === 'jump' ? '跳转打开网页' : '显示网页内容';
             const btnAction = p.type === 'jump' ? `window.open('${p.url}', '_blank')` : `openViewer('${p.url}', '${p.title}')`;
+            
+            // 核心逻辑：直接读取 标题.png
+            const imgPath = p.title.toLowerCase() + ".png";
 
             card.innerHTML = `
                 <div class="card-title">${p.title}</div>
                 <div class="card-desc">${p.desc}</div>
                 ${noteHtml}
-                <div class="img-scroll">
-                    <img src="${p.id}1.png" onerror="this.src='https://via.placeholder.com/140x90?text=${p.id}+1'">
-                    <img src="${p.id}2.png" onerror="this.src='https://via.placeholder.com/140x90?text=${p.id}+2'">
-                    <img src="${p.id}3.png" onerror="this.src='https://via.placeholder.com/140x90?text=${p.id}+3'">
+                <div class="preview-container">
+                    <img src="${imgPath}" onerror="this.src='https://via.placeholder.com/400x160?text=${p.title}'">
                 </div>
                 <button class="${btnClass}" onclick="${btnAction}">${btnText}</button>
             `;
